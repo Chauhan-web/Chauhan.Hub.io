@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas Dear ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  background: radial-gradient(circle, #174b39, #061b18);
+  color: white;
+  text-align: center;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffdf80;
+  font-size: clamp(35px, 8vw, 65px);
+  text-shadow: 0 0 20px gold;
+  animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+  font-size: 20px;
+  margin: 20px 0;
+}
+
+.tree {
+  font-size: 110px;
+  animation: bounce 3s infinite;
+  filter: drop-shadow(0 0 20px gold);
+}
+
+.message {
+  max-width: 450px;
+  line-height: 1.7;
+  font-size: 18px;
+  margin: 15px;
+}
+
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #e63946;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 0 15px #ff5555;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #ff5964;
+}
+
+#giftMessage {
+  display: none;
+  margin-top: 25px;
+  color: #ffe5a3;
+  font-size: 20px;
+  animation: glow 1s infinite alternate;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+.deer {
+  font-size: 60px;
+  margin-top: 10px;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px gold; }
+  to { text-shadow: 0 0 25px #ffdf80; }
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-10px); }
+}
+
+footer {
+  margin-top: 30px;
+  color: #c8e6c9;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎄 Merry Christmas 🎄</h1>
+
+  <p class="subtitle">Dear, You Are Special ❤️</p>
+
+  <div class="tree">🎄</div>
+
+  <div class="deer">🦌 🦌</div>
+
+  <p class="message">
+    May your Christmas be filled with happiness,
+    love, beautiful memories and endless smiles.
+    You deserve all the magic in the world! ❤️
+  </p>
+
+  <button onclick="openGift()">🎁 Open Your Gift</button>
+
+  <div id="giftMessage">
+    ❤️ You are my favourite Christmas gift! ❤️
+    <br>
+    Wishing you lots of love and happiness!
+  </div>
+
+  <footer>
+    Made with ❤️ Just for You
+  </footer>
+</div>
+
+<script>
+// Falling snow animation
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 20) + "px";
+  snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+  snow.style.opacity = Math.random();
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 8000);
+}
+
+setInterval(createSnow, 150);
+
+// Gift button
+function openGift() {
+  document.getElementById("giftMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
